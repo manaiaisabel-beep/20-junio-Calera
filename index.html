@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Convite</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --tierra: #5C3D2E;
+    --mango: #E8833A;
+    --selva: #2D6A4F;
+    --crema: #FDF6EC;
+    --hoja: #74C69D;
+    --smoke: #F0EBE3;
+    --carbon: #1A1A1A;
+    --gris: #7A7A7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--carbon);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--selva);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+
+  header::before {
+    content: '🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿';
+    display: block;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    opacity: 0.4;
+    margin-bottom: 0.75rem;
+  }
+
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: var(--crema);
+    line-height: 1;
+  }
+
+  header h1 span { color: var(--mango); }
+
+  header p {
+    color: var(--hoja);
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+
+  /* Aviso general */
+  .notice {
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .notice.verde { background: #E8F5E9; border: 1.5px solid #A5D6A7; color: #1B5E20; }
+  .notice.naranja { background: #FFF3E0; border: 1.5px solid #FFCC80; color: #7A4F00; }
+  .notice strong { display: block; margin-bottom: 0.2rem; font-size: 0.9rem; }
+
+  /* Progreso global */
+  .progress-bar-wrap {
+    background: var(--smoke);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid #DDD6CC;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tierra);
+    margin-bottom: 0.6rem;
+  }
+
+  .progress-bar-track {
+    background: #E0D8CD;
+    border-radius: 100px;
+    height: 14px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--selva), var(--hoja));
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tierra);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 1.5rem 0 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--mango);
+  }
+
+  .section-note {
+    font-size: 0.82rem;
+    color: var(--gris);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+
+  /* Tarjetas normales */
+  .item-card {
+    background: white;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #E8E0D6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .item-card:hover { border-color: var(--mango); box-shadow: 0 2px 8px rgba(92,61,46,0.1); }
+
+  .item-card.claimed {
+    background: #F0FAF4;
+    border-color: var(--hoja);
+  }
+
+  .item-card.claimed .item-name {
+    text-decoration: line-through;
+    color: var(--gris);
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .item-name { font-weight: 600; font-size: 0.9rem; line-height: 1.3; flex: 1; }
+
+  .item-qty {
+    font-size: 0.72rem;
+    background: #FFF3E0;
+    color: #7A4F00;
+    padding: 0.15rem 0.45rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .item-claimant {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--selva);
+    font-weight: 600;
+  }
+  .item-claimant::before { content: '✓ '; }
+
+  .item-actions { margin-top: 0.6rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+  .btn-claim {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--selva);
+    background: transparent;
+    color: var(--selva);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-claim:hover { background: var(--selva); color: white; }
+
+  .btn-release {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    border: 1.5px solid #ccc;
+    background: transparent;
+    color: var(--gris);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-release:hover { border-color: #e55; color: #e55; }
+
+  /* Tarjetas de confirmación por pareja */
+  .confirm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .confirm-card {
+    background: white;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #E8E0D6;
+  }
+
+  .confirm-card-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--tierra);
+    margin-bottom: 0.6rem;
+  }
+
+  .confirm-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--smoke);
+    font-size: 0.83rem;
+  }
+  .confirm-item:last-child { border-bottom: none; }
+
+  .confirm-check {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 2px solid #ccc;
+    background: white;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.15s;
+  }
+  .confirm-check.checked { background: var(--selva); border-color: var(--selva); color: white; }
+
+  .confirm-label { flex: 1; }
+  .confirm-who { font-size: 0.75rem; color: var(--selva); font-weight: 600; }
+
+  /* Panel de personas */
+  .teams-panel {
+    background: var(--smoke);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid #DDD6CC;
+  }
+
+  .teams-panel h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--tierra);
+    margin-bottom: 0.75rem;
+  }
+
+  .teams-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+  .team-chip {
+    background: white;
+    border: 1.5px solid #DDD6CC;
+    border-radius: 100px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--carbon);
+  }
+  .team-chip:hover { border-color: var(--mango); color: var(--tierra); }
+  .team-chip.active { background: var(--selva); color: white; border-color: var(--selva); }
+
+  .add-person { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .add-person input {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 100px;
+    border: 1.5px solid #DDD6CC;
+    background: white;
+    outline: none;
+    width: 180px;
+  }
+  .add-person input:focus { border-color: var(--selva); }
+
+  .btn-add {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    background: var(--mango);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.15s;
+  }
+  .btn-add:hover { opacity: 0.85; }
+
+  /* Resumen */
+  .summary {
+    margin-top: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid #E8E0D6;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .summary h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--tierra);
+    margin-bottom: 0.75rem;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--smoke);
+    font-size: 0.85rem;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-name { font-weight: 600; color: var(--tierra); min-width: 140px; }
+  .summary-items { color: var(--carbon); flex: 1; }
+  .summary-count {
+    font-size: 0.75rem;
+    background: var(--hoja);
+    color: var(--selva);
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--gris);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 500px) {
+    .items-grid, .confirm-grid { grid-template-columns: 1fr; }
+    .add-person input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>El <span>Convite</span> 🌿</h1>
+  <p>20 de junio · La Calera · ¿Quién lleva qué?</p>
+</header>
+
+<div class="container">
+
+  <!-- Aviso vegetarianos -->
+  <div class="notice verde">
+    <strong>🌱 Menú vegetariano (3 personas)</strong>
+    Quienes llevan proteína vegetariana se encargan de traerla y prepararla aparte. El sancocho base es para todos.
+  </div>
+
+  <!-- Aviso utensilios -->
+  <div class="notice naranja">
+    <strong>🔪 Regla del convite</strong>
+    Quien se responsabiliza de un ingrediente, también trae lo necesario para dejarlo listo: cuchillo, tabla, olla, colador… Las cantidades están calculadas para <strong>13 personas</strong>.
+  </div>
+
+  <!-- Panel de personas -->
+  <div class="teams-panel">
+    <h2>👋 ¿Quién eres tú?</h2>
+    <div class="teams-list" id="teamsList"></div>
+    <div class="add-person">
+      <input type="text" id="newPersonInput" placeholder="Tu nombre o pareja..." maxlength="40" />
+      <button class="btn-add" onclick="addPerson()">+ Sumarme</button>
+    </div>
+  </div>
+
+  <!-- Barra de progreso -->
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>📦 Items cubiertos</span>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Items por categoría -->
+  <div id="itemsContainer"></div>
+
+  <!-- Confirmaciones por pareja -->
+  <div id="confirmContainer"></div>
+
+  <!-- Resumen -->
+  <div class="summary">
+    <h2>📋 Resumen por persona</h2>
+    <div id="summaryContent"><em style="color:var(--gris);font-size:0.85rem;">Nadie ha reclamado nada todavía.</em></div>
+  </div>
+
+  <div id="pendingNotice" style="margin-top:1rem;"></div>
+
+</div>
+
+<footer>Convite · 20 de junio · La Calera 🌿</footer>
+
+<script>
+const TEAMS_DEFAULT = [
+  "Argenis y Libardo",
+  "Suaga y Andrea",
+  "Yaneth y Javier",
+  "Ivan y María",
+  "Martha"
+];
+
+// Items que CADA pareja confirma individualmente
+const CONFIRM_ITEMS = [
+  { id: "agua", label: "Botellón de agua (3–5 lit)" },
+  { id: "lena", label: "Leña / Chamiso" },
+  { id: "menaje", label: "Tamsa / menaje para la familia" },
+];
+
+const CATEGORIES = [
+  {
+    icon: "🥘",
+    title: "Mercado — Sancocho para 13",
+    note: "Quien lleva el ingrediente, trae también cuchillo, tabla u olla para prepararlo.",
+    items: [
+      { id: "pescado",    name: "Pescado",        qty: "~2.5 kg (para 10)" },
+      { id: "papa",       name: "Papa",            qty: "~2 kg" },
+      { id: "yuca",       name: "Yuca",            qty: "~1.5 kg" },
+      { id: "arracacha",  name: "Arracacha",       qty: "~1 kg" },
+      { id: "platano",    name: "Plátano verde",   qty: "4–5 unidades" },
+      { id: "mazorca",    name: "Mazorca",         qty: "~6 unidades" },
+      { id: "zanahoria",  name: "Zanahoria",       qty: "6–8 unidades" },
+      { id: "arveja",     name: "Arveja",          qty: "~500 g" },
+      { id: "frijol",     name: "Frijol",          qty: "~500 g" },
+      { id: "quinua",     name: "Quinua",          qty: "~300 g" },
+      { id: "cebolla",    name: "Cebolla larga",   qty: "2 manojos" },
+      { id: "cilantro",   name: "Cilantro",        qty: "2 manojos" },
+      { id: "ajo",        name: "Ajo",             qty: "1 cabeza" },
+      { id: "aji",        name: "Ají",             qty: "al gusto" },
+      { id: "aguacate",   name: "Aguacate",        qty: "6–8 unidades" },
+      { id: "limon",      name: "Limón",           qty: "1 bolsa" },
+      { id: "farina",     name: "Fariña",          qty: "~500 g" },
+      { id: "masa",       name: "Masa de Arepa",   qty: "~2 kg" },
+    ]
+  },
+  {
+    icon: "🎉",
+    title: "Fiesta y bebida",
+    note: "",
+    items: [
+      { id: "cerveza",  name: "Cerveza",              qty: "" },
+      { id: "ponque",   name: "El ponqué de Javier 🎂", qty: "" },
+    ]
+  },
+  {
+    icon: "🧹",
+    title: "Aseo e higiene",
+    note: "",
+    items: [
+      { id: "jabon",  name: "Jabón",           qty: "" },
+      { id: "papel",  name: "Papel higiénico", qty: "" },
+    ]
+  },
+  {
+    icon: "🔧",
+    title: "Herramientas y equipos",
+    note: "",
+    items: [
+      { id: "polisombra", name: "Polisombra",                       qty: "" },
+      { id: "reflector",  name: "Reflector",                        qty: "" },
+      { id: "extension",  name: "Extensión eléctrica",              qty: "" },
+      { id: "taladro",    name: "Taladro inalámbrico",              qty: "" },
+      { id: "tarugos",    name: "Tarugos",                          qty: "" },
+      { id: "tapas",      name: "Tapas de lata",                    qty: "" },
+      { id: "tornillos",  name: "Tornillos autoperforantes / broca", qty: "" },
+      { id: "soplador",   name: "Soplador y aspiradora",            qty: "" },
+    ]
+  },
+  {
+    icon: "🎲",
+    title: "Entretenimiento",
+    note: "",
+    items: [
+      { id: "mesa_cuentas", name: "Mesa para hacer las cuentas", qty: "" },
+      { id: "rana",         name: "Mini rana 🐸",                qty: "" },
+      { id: "parlante",     name: "Parlante 🎵",                 qty: "" },
+    ]
+  }
+];
+
+// ─── ESTADO ───────────────────────────────────────────────────────────────────
+const STORAGE_KEY   = "convite_claims_v1";
+const CONFIRM_KEY   = "convite_confirms_v1";
+const PERSONS_KEY   = "convite_persons_v1";
+
+function loadClaims()   { try { return JSON.parse(localStorage.getItem(STORAGE_KEY))  || {}; } catch { return {}; } }
+function saveClaims(c)  { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); }
+function loadConfirms() { try { return JSON.parse(localStorage.getItem(CONFIRM_KEY)) || {}; } catch { return {}; } }
+function saveConfirms(c){ localStorage.setItem(CONFIRM_KEY, JSON.stringify(c)); }
+function loadPersons()  { try { const s = JSON.parse(localStorage.getItem(PERSONS_KEY)); if(s&&s.length) return s; } catch {} return [...TEAMS_DEFAULT]; }
+function savePersons(p) { localStorage.setItem(PERSONS_KEY, JSON.stringify(p)); }
+
+let claims   = loadClaims();
+let confirms = loadConfirms();
+let persons  = loadPersons();
+let activePerson = null;
+
+// ─── EQUIPOS ──────────────────────────────────────────────────────────────────
+function renderTeams() {
+  document.getElementById("teamsList").innerHTML = persons.map(p =>
+    `<div class="team-chip${activePerson===p?' active':''}" onclick="selectPerson('${esc(p)}')">${esc(p)}</div>`
+  ).join("");
+}
+
+function selectPerson(name) {
+  activePerson = activePerson === name ? null : name;
+  renderTeams();
+  renderItems();
+  renderConfirms();
+}
+
+function addPerson() {
+  const input = document.getElementById("newPersonInput");
+  const name = input.value.trim();
+  if (!name) return;
+  if (persons.includes(name)) { alert("Ese nombre ya está."); return; }
+  persons.push(name);
+  savePersons(persons);
+  input.value = "";
+  renderTeams();
+}
+
+// ─── ITEMS ────────────────────────────────────────────────────────────────────
+function renderItems() {
+  const container = document.getElementById("itemsContainer");
+  container.innerHTML = "";
+
+  CATEGORIES.forEach(cat => {
+    const section = document.createElement("div");
+
+    const title = document.createElement("div");
+    title.className = "section-title";
+    title.textContent = cat.icon + " " + cat.title;
+    section.appendChild(title);
+
+    if (cat.note) {
+      const note = document.createElement("div");
+      note.className = "section-note";
+      note.textContent = cat.note;
+      section.appendChild(note);
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "items-grid";
+
+    cat.items.forEach(item => {
+      const claimedBy = claims[item.id];
+      const card = document.createElement("div");
+      card.className = "item-card" + (claimedBy ? " claimed" : "");
+
+      let qtyHtml    = item.qty ? `<span class="item-qty">${esc(item.qty)}</span>` : "";
+      let claimHtml  = claimedBy ? `<div class="item-claimant">${esc(claimedBy)}</div>` : "";
+      let actionsHtml = "";
+
+      if (!claimedBy && activePerson) {
+        actionsHtml = `<div class="item-actions"><button class="btn-claim" onclick="claimItem('${item.id}')">Yo lo llevo ✋</button></div>`;
+      } else if (claimedBy && claimedBy === activePerson) {
+        actionsHtml = `<div class="item-actions"><button class="btn-release" onclick="releaseItem('${item.id}')">Liberar</button></div>`;
+      }
+
+      card.innerHTML = `
+        <div class="item-top"><div class="item-name">${esc(item.name)}</div>${qtyHtml}</div>
+        ${claimHtml}${actionsHtml}`;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+
+  renderProgress();
+  renderSummary();
+}
+
+function claimItem(itemId) {
+  if (!activePerson) return alert("Primero selecciona tu nombre arriba.");
+  if (claims[itemId]) return;
+  claims[itemId] = activePerson;
+  saveClaims(claims);
+  renderItems();
+}
+
+function releaseItem(itemId) {
+  if (claims[itemId] !== activePerson) return;
+  delete claims[itemId];
+  saveClaims(claims);
+  renderItems();
+}
+
+// ─── CONFIRMACIONES POR PAREJA ────────────────────────────────────────────────
+function renderConfirms() {
+  const container = document.getElementById("confirmContainer");
+
+  const title = document.createElement("div");
+  title.className = "section-title";
+  title.style.marginTop = "1.5rem";
+  title.textContent = "🔥 Cada pareja confirma que lleva";
+  container.innerHTML = "";
+  container.appendChild(title);
+
+  const note = document.createElement("div");
+  note.className = "section-note";
+  note.textContent = "Estos ítems los lleva cada pareja por separado. Márcalos para confirmar que ya lo saben.";
+  container.appendChild(note);
+
+  const grid = document.createElement("div");
+  grid.className = "confirm-grid";
+
+  persons.forEach(person => {
+    const card = document.createElement("div");
+    card.className = "confirm-card";
+
+    const cardTitle = document.createElement("div");
+    cardTitle.className = "confirm-card-title";
+    cardTitle.textContent = person;
+    card.appendChild(cardTitle);
+
+    CONFIRM_ITEMS.forEach(ci => {
+      const key = person + "|" + ci.id;
+      const checked = !!confirms[key];
+
+      const row = document.createElement("div");
+      row.className = "confirm-item";
+
+      const box = document.createElement("div");
+      box.className = "confirm-check" + (checked ? " checked" : "");
+      box.textContent = checked ? "✓" : "";
+
+      if (activePerson === person) {
+        box.style.cursor = "pointer";
+        box.onclick = () => toggleConfirm(person, ci.id);
+      } else {
+        box.style.cursor = "default";
+      }
+
+      const label = document.createElement("div");
+      label.style.flex = "1";
+      label.innerHTML = `<div class="confirm-label">${esc(ci.label)}</div>${checked ? `<div class="confirm-who">Confirmado por ${esc(person)}</div>` : ""}`;
+
+      row.appendChild(box);
+      row.appendChild(label);
+      card.appendChild(row);
+    });
+
+    grid.appendChild(card);
+  });
+
+  container.appendChild(grid);
+}
+
+function toggleConfirm(person, itemId) {
+  if (activePerson !== person) return;
+  const key = person + "|" + itemId;
+  if (confirms[key]) delete confirms[key];
+  else confirms[key] = true;
+  saveConfirms(confirms);
+  renderConfirms();
+}
+
+// ─── PROGRESO ─────────────────────────────────────────────────────────────────
+function renderProgress() {
+  const allItems = CATEGORIES.flatMap(c => c.items);
+  const total = allItems.length;
+  const covered = allItems.filter(i => claims[i.id]).length;
+  const pct = total ? Math.round((covered / total) * 100) : 0;
+  document.getElementById("progressText").textContent = `${covered} / ${total}`;
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+// ─── RESUMEN ──────────────────────────────────────────────────────────────────
+function renderSummary() {
+  const allItems = CATEGORIES.flatMap(c => c.items);
+  const byPerson = {};
+  allItems.forEach(item => {
+    const who = claims[item.id];
+    if (who) { if (!byPerson[who]) byPerson[who] = []; byPerson[who].push(item.name); }
+  });
+
+  const summaryEl = document.getElementById("summaryContent");
+  const keys = Object.keys(byPerson);
+  if (!keys.length) {
+    summaryEl.innerHTML = `<em style="color:var(--gris);font-size:0.85rem;">Nadie ha reclamado nada todavía.</em>`;
+  } else {
+    summaryEl.innerHTML = keys.map(p => `
+      <div class="summary-row">
+        <div class="summary-name">${esc(p)}</div>
+        <div class="summary-items">${byPerson[p].map(esc).join(", ")}</div>
+        <div class="summary-count">${byPerson[p].length}</div>
+      </div>`).join("");
+  }
+
+  const pending = allItems.filter(i => !claims[i.id]);
+  const noticeEl = document.getElementById("pendingNotice");
+  if (pending.length) {
+    noticeEl.innerHTML = `<div class="notice naranja"><strong>⚠️ Falta por cubrir (${pending.length}):</strong>${pending.map(i=>esc(i.name)).join(" · ")}</div>`;
+  } else {
+    noticeEl.innerHTML = `<div class="notice verde"><strong>✅ ¡Todo cubierto! El convite está listo.</strong></div>`;
+  }
+}
+
+function esc(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.getElementById("newPersonInput").addEventListener("keydown", e => { if(e.key==="Enter") addPerson(); });
+renderTeams();
+renderItems();
+renderConfirms();
+</script>
+</body>
+</html>
